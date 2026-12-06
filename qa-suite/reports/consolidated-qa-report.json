@@ -1,4 +1,2470 @@
 {
+  "sonarcloud-results.json": {
+    "projectKey": "nparadab_ExamenSeguridadyCalidad",
+    "measures": [
+      {
+        "metric": "reliability_rating",
+        "value": "3.0",
+        "bestValue": false
+      },
+      {
+        "metric": "bugs",
+        "value": "15",
+        "bestValue": false
+      },
+      {
+        "metric": "duplicated_lines_density",
+        "value": "13.8",
+        "bestValue": false
+      },
+      {
+        "metric": "code_smells",
+        "value": "20",
+        "bestValue": false
+      },
+      {
+        "metric": "security_rating",
+        "value": "5.0",
+        "bestValue": false
+      },
+      {
+        "metric": "ncloc",
+        "value": "11594"
+      },
+      {
+        "metric": "vulnerabilities",
+        "value": "16",
+        "bestValue": false
+      },
+      {
+        "metric": "security_hotspots",
+        "value": "0",
+        "bestValue": true
+      },
+      {
+        "metric": "sqale_rating",
+        "value": "1.0",
+        "bestValue": true
+      }
+    ],
+    "issues_total": 51,
+    "issues": [
+      {
+        "key": "AaJNXD5ENbhlxoEKPhhT",
+        "rule": "secrets:S6698",
+        "severity": "BLOCKER",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/.env",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 2,
+        "hash": "f32962df4aefb69049318092f794f2a7",
+        "textRange": {
+          "startLine": 2,
+          "endLine": 2,
+          "startOffset": 33,
+          "endOffset": 40
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Make sure this PostgreSQL password gets changed and removed from the code.",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "secret"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "BLOCKER"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5ENbhlxoEKPhhU",
+        "rule": "docker:S6471",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 1,
+        "hash": "216a2f74829b60c1ee0ca07e7200168f",
+        "textRange": {
+          "startLine": 1,
+          "endLine": 1,
+          "startOffset": 0,
+          "endOffset": 19
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "The \"node\" image runs with \"root\" as the default user. Make sure it is safe here.",
+        "effort": "15min",
+        "debt": "15min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "dockerfile",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5ENbhlxoEKPhhV",
+        "rule": "docker:S6505",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 9,
+        "hash": "fc1d6cb85c15f4b5a61f9e43b2c5da39",
+        "textRange": {
+          "startLine": 9,
+          "endLine": 9,
+          "startOffset": 4,
+          "endOffset": 10
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5DNbhlxoEKPhhR",
+        "rule": "javascript:S5689",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/app.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 21,
+        "hash": "4af77bcf43147b78489dd9c4043bfe01",
+        "textRange": {
+          "startLine": 21,
+          "endLine": 21,
+          "startOffset": 6,
+          "endOffset": 9
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "express.js",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5DNbhlxoEKPhhS",
+        "rule": "javascript:S5122",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/app.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 23,
+        "hash": "c130ad820d45a83a455ca80ab658384e",
+        "textRange": {
+          "startLine": 23,
+          "endLine": 23,
+          "startOffset": 0,
+          "endOffset": 15
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Make sure that enabling CORS is safe here.",
+        "effort": "4h",
+        "debt": "4h",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "express.js",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5CNbhlxoEKPhhQ",
+        "rule": "secrets:S6698",
+        "severity": "BLOCKER",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/db.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 6,
+        "hash": "9bd480a5cc8cb8951e6bfc4c75b2d1b0",
+        "textRange": {
+          "startLine": 6,
+          "endLine": 6,
+          "startOffset": 23,
+          "endOffset": 30
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Make sure this PostgreSQL password gets changed and removed from the code.",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "secret"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "BLOCKER"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD42NbhlxoEKPhhD",
+        "rule": "jssecurity:S5145",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/clients.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 129,
+        "hash": "486cdad34274bdfdb4e2b0a9ce29c4ee",
+        "textRange": {
+          "startLine": 129,
+          "endLine": 129,
+          "startOffset": 12,
+          "endOffset": 15
+        },
+        "flows": [
+          {
+            "locations": [
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/clients.js",
+                "textRange": {
+                  "startLine": 129,
+                  "endLine": 129,
+                  "startOffset": 12,
+                  "endOffset": 15
+                },
+                "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+              },
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/clients.js",
+                "textRange": {
+                  "startLine": 129,
+                  "endLine": 129,
+                  "startOffset": 37,
+                  "endOffset": 46
+                },
+                "msg": "A malicious value was previously assigned to field ‘empresaId’"
+              },
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/clients.js",
+                "textRange": {
+                  "startLine": 14,
+                  "endLine": 14,
+                  "startOffset": 15,
+                  "endOffset": 21
+                },
+                "msg": "Source: a user can craft an HTTP request with malicious content"
+              }
+            ]
+          }
+        ],
+        "status": "OPEN",
+        "message": "Log Injection via unsanitized user input",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD48NbhlxoEKPhhE",
+        "rule": "javascript:S5693",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 14,
+        "hash": "06a5380a19c696de8644e3f6e7b0d0f1",
+        "textRange": {
+          "startLine": 14,
+          "endLine": 14,
+          "startOffset": 43,
+          "endOffset": 69
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Make sure the content length limit is safe here.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "express.js",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD48NbhlxoEKPhhF",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 206,
+        "hash": "d55ab40cf16c0e074be1bcc12fd37172",
+        "textRange": {
+          "startLine": 206,
+          "endLine": 206,
+          "startOffset": 26,
+          "endOffset": 34
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD48NbhlxoEKPhhG",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 212,
+        "hash": "7485c19d5ce5ceee7c92e86894f6e529",
+        "textRange": {
+          "startLine": 212,
+          "endLine": 212,
+          "startOffset": 26,
+          "endOffset": 34
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD48NbhlxoEKPhhH",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 223,
+        "hash": "2c0d7c66101259f2969d9d3c366690d6",
+        "textRange": {
+          "startLine": 223,
+          "endLine": 223,
+          "startOffset": 27,
+          "endOffset": 35
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD48NbhlxoEKPhhI",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 234,
+        "hash": "32f99d69357c4766bf939de5fb9d307b",
+        "textRange": {
+          "startLine": 234,
+          "endLine": 234,
+          "startOffset": 28,
+          "endOffset": 36
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD48NbhlxoEKPhhJ",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 245,
+        "hash": "5029baf5851d739aa796e02f805b4ace",
+        "textRange": {
+          "startLine": 245,
+          "endLine": 245,
+          "startOffset": 28,
+          "endOffset": 36
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD4-NbhlxoEKPhhK",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/metricas.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 110,
+        "hash": "d55ab40cf16c0e074be1bcc12fd37172",
+        "textRange": {
+          "startLine": 110,
+          "endLine": 110,
+          "startOffset": 26,
+          "endOffset": 34
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD4-NbhlxoEKPhhL",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/metricas.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 116,
+        "hash": "7485c19d5ce5ceee7c92e86894f6e529",
+        "textRange": {
+          "startLine": 116,
+          "endLine": 116,
+          "startOffset": 26,
+          "endOffset": 34
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD4-NbhlxoEKPhhM",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/metricas.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 127,
+        "hash": "32f99d69357c4766bf939de5fb9d307b",
+        "textRange": {
+          "startLine": 127,
+          "endLine": 127,
+          "startOffset": 28,
+          "endOffset": 36
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD4-NbhlxoEKPhhN",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/metricas.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 138,
+        "hash": "5029baf5851d739aa796e02f805b4ace",
+        "textRange": {
+          "startLine": 138,
+          "endLine": 138,
+          "startOffset": 28,
+          "endOffset": 36
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD3SNbhlxoEKPhhC",
+        "rule": "jssecurity:S5145",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 43,
+        "hash": "2f333260517e0e60f98983e9ab1bc86f",
+        "textRange": {
+          "startLine": 43,
+          "endLine": 43,
+          "startOffset": 12,
+          "endOffset": 15
+        },
+        "flows": [
+          {
+            "locations": [
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+                "textRange": {
+                  "startLine": 43,
+                  "endLine": 43,
+                  "startOffset": 12,
+                  "endOffset": 15
+                },
+                "msg": "Sink: this invocation is not safe; a malicious value can be used as argument"
+              },
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+                "textRange": {
+                  "startLine": 43,
+                  "endLine": 43,
+                  "startOffset": 28,
+                  "endOffset": 36
+                },
+                "msg": "A malicious value was previously assigned to field ‘authUser’"
+              },
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+                "textRange": {
+                  "startLine": 42,
+                  "endLine": 42,
+                  "startOffset": 10,
+                  "endOffset": 18
+                },
+                "msg": "A malicious value can be assigned to field ‘authUser’"
+              },
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+                "textRange": {
+                  "startLine": 16,
+                  "endLine": 16,
+                  "startOffset": 11,
+                  "endOffset": 18
+                },
+                "msg": "A malicious value was previously assigned to field ‘decoded’"
+              },
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+                "textRange": {
+                  "startLine": 15,
+                  "endLine": 15,
+                  "startOffset": 10,
+                  "endOffset": 17
+                },
+                "msg": "A malicious value can be assigned to field ‘decoded’"
+              },
+              {
+                "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+                "textRange": {
+                  "startLine": 15,
+                  "endLine": 15,
+                  "startOffset": 24,
+                  "endOffset": 30
+                },
+                "msg": "Source: a user can craft an HTTP request with malicious content"
+              }
+            ]
+          }
+        ],
+        "status": "OPEN",
+        "message": "Log Injection via unsanitized user input",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD3SNbhlxoEKPhhA",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 109,
+        "hash": "7c99d93324f4343f5f6a38da7f5aa853",
+        "textRange": {
+          "startLine": 109,
+          "endLine": 109,
+          "startOffset": 39,
+          "endOffset": 47
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD3SNbhlxoEKPhhB",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/routes/users.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 161,
+        "hash": "681eb8c86eb1e5260f149143dff71735",
+        "textRange": {
+          "startLine": 161,
+          "endLine": 161,
+          "startOffset": 12,
+          "endOffset": 20
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5ANbhlxoEKPhhO",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/validations/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 9,
+        "hash": "21ecd176c20ee88fbdec156f1f1a501c",
+        "textRange": {
+          "startLine": 9,
+          "endLine": 9,
+          "startOffset": 14,
+          "endOffset": 19
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5ANbhlxoEKPhhP",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:BACKEND/src/validations/contracts.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 47,
+        "hash": "21ecd176c20ee88fbdec156f1f1a501c",
+        "textRange": {
+          "startLine": 47,
+          "endLine": 47,
+          "startOffset": 14,
+          "endOffset": 19
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5uNbhlxoEKPhhs",
+        "rule": "docker:S8543",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 15,
+        "hash": "ce23bd24c47efca0e90237ff7f57a5d0",
+        "textRange": {
+          "startLine": 15,
+          "endLine": 15,
+          "startOffset": 4,
+          "endOffset": 15
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Using dependencies without locking resolved versions is security-sensitive.",
+        "effort": "1h",
+        "debt": "1h",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5uNbhlxoEKPhht",
+        "rule": "docker:S6505",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 15,
+        "hash": "ce23bd24c47efca0e90237ff7f57a5d0",
+        "textRange": {
+          "startLine": 15,
+          "endLine": 15,
+          "startOffset": 4,
+          "endOffset": 15
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5uNbhlxoEKPhhu",
+        "rule": "docker:S8543",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 16,
+        "hash": "5616fc0425fc6d613fd906f77d915b67",
+        "textRange": {
+          "startLine": 16,
+          "endLine": 16,
+          "startOffset": 4,
+          "endOffset": 44
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Using dependencies without locking resolved versions is security-sensitive.",
+        "effort": "1h",
+        "debt": "1h",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5uNbhlxoEKPhhv",
+        "rule": "docker:S6505",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 16,
+        "hash": "5616fc0425fc6d613fd906f77d915b67",
+        "textRange": {
+          "startLine": 16,
+          "endLine": 16,
+          "startOffset": 4,
+          "endOffset": 15
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5uNbhlxoEKPhhw",
+        "rule": "docker:S8543",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 28,
+        "hash": "b850cb820771f0442f9debd8c9f44dfe",
+        "textRange": {
+          "startLine": 28,
+          "endLine": 28,
+          "startOffset": 30,
+          "endOffset": 49
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Using dependencies without locking resolved versions is security-sensitive.",
+        "effort": "1h",
+        "debt": "1h",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5uNbhlxoEKPhhx",
+        "rule": "docker:S6505",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 28,
+        "hash": "b850cb820771f0442f9debd8c9f44dfe",
+        "textRange": {
+          "startLine": 28,
+          "endLine": 28,
+          "startOffset": 30,
+          "endOffset": 41
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Omitting \"--ignore-scripts\" allows lifecycle scripts to run during package installation.",
+        "effort": "30min",
+        "debt": "30min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "TRUSTWORTHY",
+        "cleanCodeAttributeCategory": "RESPONSIBLE",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5uNbhlxoEKPhhy",
+        "rule": "docker:S6471",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/Dockerfile",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 34,
+        "hash": "ba1cfc103b0642f37c869e0148f67986",
+        "textRange": {
+          "startLine": 34,
+          "endLine": 34,
+          "startOffset": 0,
+          "endOffset": 17
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "The \"nginx\" image runs with \"root\" as the default user. Make sure it is safe here.",
+        "effort": "15min",
+        "debt": "15min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "cwe",
+          "dockerfile",
+          "former-hotspot"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "VULNERABILITY",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "SECURITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5GNbhlxoEKPhhW",
+        "rule": "css:S4649",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/index.css",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 6,
+        "hash": "c8cb8ce7edf5c33230ddc4f8800c6688",
+        "textRange": {
+          "startLine": 6,
+          "endLine": 6,
+          "startOffset": 35,
+          "endOffset": 47
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Missing generic font family",
+        "effort": "1min",
+        "debt": "1min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "COMPLETE",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5dNbhlxoEKPhhk",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/Home.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 77,
+        "hash": "4336c02c1f361cd9328fe1d81ffb7e79",
+        "textRange": {
+          "startLine": 77,
+          "endLine": 77,
+          "startOffset": 4,
+          "endOffset": 20
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5iNbhlxoEKPhhl",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/clientes/ClienteForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 91,
+        "hash": "6ecb85f8ecd2144fa75249f174f1d4d8",
+        "textRange": {
+          "startLine": 91,
+          "endLine": 129,
+          "startOffset": 4,
+          "endOffset": 9
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5iNbhlxoEKPhhm",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/clientes/ClienteForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 533,
+        "hash": "40f1ffe26f130d732633d668cd6cf154",
+        "textRange": {
+          "startLine": 533,
+          "endLine": 533,
+          "startOffset": 41,
+          "endOffset": 49
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5iNbhlxoEKPhhn",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/clientes/ClienteForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 533,
+        "hash": "40f1ffe26f130d732633d668cd6cf154",
+        "textRange": {
+          "startLine": 533,
+          "endLine": 533,
+          "startOffset": 69,
+          "endOffset": 77
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5mNbhlxoEKPhho",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/clientes/ClientesTabCreate.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 439,
+        "hash": "40f1ffe26f130d732633d668cd6cf154",
+        "textRange": {
+          "startLine": 439,
+          "endLine": 439,
+          "startOffset": 37,
+          "endOffset": 45
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5mNbhlxoEKPhhp",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/clientes/ClientesTabCreate.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 439,
+        "hash": "40f1ffe26f130d732633d668cd6cf154",
+        "textRange": {
+          "startLine": 439,
+          "endLine": 439,
+          "startOffset": 65,
+          "endOffset": 73
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5YNbhlxoEKPhhf",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoDetalle.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 76,
+        "hash": "eae67ff96afcbd0aa8348c6ac1503a8a",
+        "textRange": {
+          "startLine": 76,
+          "endLine": 76,
+          "startOffset": 4,
+          "endOffset": 11
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5YNbhlxoEKPhhg",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoDetalle.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 77,
+        "hash": "0b1ff7a551e153abe144b6bde9ebb089",
+        "textRange": {
+          "startLine": 77,
+          "endLine": 77,
+          "startOffset": 4,
+          "endOffset": 16
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5YNbhlxoEKPhhh",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoDetalle.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 78,
+        "hash": "d0e2361da705af34522fd74fb79b256e",
+        "textRange": {
+          "startLine": 78,
+          "endLine": 78,
+          "startOffset": 4,
+          "endOffset": 20
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5YNbhlxoEKPhhi",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoDetalle.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 105,
+        "hash": "0b1ff7a551e153abe144b6bde9ebb089",
+        "textRange": {
+          "startLine": 105,
+          "endLine": 105,
+          "startOffset": 6,
+          "endOffset": 18
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5YNbhlxoEKPhhj",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoDetalle.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 160,
+        "hash": "d8513d110e79f78e7f2a5dcb4cdf3c3e",
+        "textRange": {
+          "startLine": 160,
+          "endLine": 160,
+          "startOffset": 4,
+          "endOffset": 44
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5RNbhlxoEKPhha",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 111,
+        "hash": "6ecb85f8ecd2144fa75249f174f1d4d8",
+        "textRange": {
+          "startLine": 111,
+          "endLine": 118,
+          "startOffset": 4,
+          "endOffset": 9
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5RNbhlxoEKPhhb",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 123,
+        "hash": "6ecb85f8ecd2144fa75249f174f1d4d8",
+        "textRange": {
+          "startLine": 123,
+          "endLine": 178,
+          "startOffset": 4,
+          "endOffset": 9
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5RNbhlxoEKPhhc",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 139,
+        "hash": "3f90a5be2f781406ddc94c234d583bd3",
+        "textRange": {
+          "startLine": 139,
+          "endLine": 139,
+          "startOffset": 14,
+          "endOffset": 19
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5RNbhlxoEKPhhd",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratoForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 346,
+        "hash": "d8513d110e79f78e7f2a5dcb4cdf3c3e",
+        "textRange": {
+          "startLine": 346,
+          "endLine": 346,
+          "startOffset": 4,
+          "endOffset": 44
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5VNbhlxoEKPhhe",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/contratos/ContratosTabCreate.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 43,
+        "hash": "6ecb85f8ecd2144fa75249f174f1d4d8",
+        "textRange": {
+          "startLine": 43,
+          "endLine": 50,
+          "startOffset": 4,
+          "endOffset": 9
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5qNbhlxoEKPhhr",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/empresas/EmpresaForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 51,
+        "hash": "3315912ab84c3b5268cf2c179c45c008",
+        "textRange": {
+          "startLine": 51,
+          "endLine": 64,
+          "startOffset": 5,
+          "endOffset": 8
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5oNbhlxoEKPhhq",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/empresas/EmpresasList.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 50,
+        "hash": "9bb4b71e94b92dd4c8d9123479c28114",
+        "textRange": {
+          "startLine": 50,
+          "endLine": 50,
+          "startOffset": 4,
+          "endOffset": 10
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5LNbhlxoEKPhhZ",
+        "rule": "javascript:S9383",
+        "severity": "MAJOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/pages/usuarios/UsuarioForm.jsx",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 87,
+        "hash": "6ecb85f8ecd2144fa75249f174f1d4d8",
+        "textRange": {
+          "startLine": 87,
+          "endLine": 105,
+          "startOffset": 4,
+          "endOffset": 9
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+        "effort": "5min",
+        "debt": "5min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "async",
+          "es2017",
+          "promise",
+          "type-dependent"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "BUG",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "LOGICAL",
+        "cleanCodeAttributeCategory": "INTENTIONAL",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5INbhlxoEKPhhX",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/validations/clients.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 98,
+        "hash": "c76248a0a91984f40dc69d05b31a388a",
+        "textRange": {
+          "startLine": 98,
+          "endLine": 98,
+          "startOffset": 18,
+          "endOffset": 26
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.parseInt` over `parseInt`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      },
+      {
+        "key": "AaJNXD5INbhlxoEKPhhY",
+        "rule": "javascript:S7773",
+        "severity": "MINOR",
+        "component": "nparadab_ExamenSeguridadyCalidad:FRONTEND/src/validations/clients.js",
+        "project": "nparadab_ExamenSeguridadyCalidad",
+        "line": 99,
+        "hash": "a8dcb78a54e27fb76870bd200208bad0",
+        "textRange": {
+          "startLine": 99,
+          "endLine": 99,
+          "startOffset": 14,
+          "endOffset": 19
+        },
+        "flows": [],
+        "status": "OPEN",
+        "message": "Prefer `Number.isNaN` over `isNaN`.",
+        "effort": "2min",
+        "debt": "2min",
+        "assignee": "nparadab-6OQm3@github",
+        "tags": [
+          "convention",
+          "editable-source",
+          "es2015"
+        ],
+        "creationDate": "2026-12-06T21:40:51+0000",
+        "updateDate": "2026-12-06T21:56:28+0000",
+        "type": "CODE_SMELL",
+        "organization": "nparadab",
+        "cleanCodeAttribute": "CONVENTIONAL",
+        "cleanCodeAttributeCategory": "CONSISTENT",
+        "impacts": [
+          {
+            "softwareQuality": "RELIABILITY",
+            "severity": "MEDIUM"
+          },
+          {
+            "softwareQuality": "MAINTAINABILITY",
+            "severity": "LOW"
+          }
+        ],
+        "issueStatus": "OPEN",
+        "projectName": "ExamenSeguridadyCalidad",
+        "internalTags": [],
+        "lastChangeAnalysisUuid": "3bea19b6-da14-43f4-a0e0-a1f118cc8bcd",
+        "lastChangeSource": "ANALYSIS",
+        "producer": "SCANNER"
+      }
+    ],
+    "hotspots_total": 0,
+    "hotspots": []
+  },
   "api-security-results.json": {
     "total": 26,
     "passed": 7,
