@@ -1,0 +1,31 @@
+{
+  "requirement": "NFR-SEG-7 / NFR-DIS-1 / NFR-DIS-2",
+  "container": "atlas-postgres-et",
+  "backup_file_size_kb": 19.66,
+  "backup_duration_s": 0.267,
+  "rto_measured_s": 0.571,
+  "rto_target_policy_s": 900,
+  "rpo_target_policy_s": 3600,
+  "automated_backup_exists_in_repo": false,
+  "integrity_verified": true,
+  "source_counts": {
+    "usuarios": 6,
+    "empresas": 3,
+    "clientes": 2,
+    "contratos": 3,
+    "documentos_contrato": 1,
+    "auditoria": 24,
+    "roles": 3,
+    "empresa_usuarios": 4
+  },
+  "restored_counts": {
+    "usuarios": 6,
+    "empresas": 3,
+    "clientes": 2,
+    "contratos": 3,
+    "documentos_contrato": 1,
+    "auditoria": 24,
+    "roles": 3,
+    "empresa_usuarios": 4
+  }
+}

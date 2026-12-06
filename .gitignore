@@ -1,0 +1,4 @@
+BACKEND/node_modules
+FRONTEND/node_modules
+**/__pycache__/
+qa-suite/reports/*.sql

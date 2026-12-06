@@ -1,0 +1,135 @@
+{
+  "evaluations": {
+    "NFR-PERF-1_crud_p95_lt_300ms": true,
+    "NFR-PERF-2_frontend_p95_lt_2000ms": true,
+    "NFR-PERF-3_200_concurrent_zero_errors": true
+  },
+  "stages": [
+    {
+      "stage": "Frontend-CargaNormal",
+      "url": "http://localhost:3351/",
+      "concurrency": 20,
+      "total_requests": 60,
+      "duration_s": 0.075,
+      "rps": 794.77,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 14.48,
+      "p50_ms": 12.19,
+      "p95_ms": 32.1,
+      "p99_ms": 36.69,
+      "max_ms": 40.74,
+      "status_counts": {
+        "200": 60
+      }
+    },
+    {
+      "stage": "API-Clientes-Normal-20u",
+      "url": "http://localhost:4451/clientes",
+      "concurrency": 20,
+      "total_requests": 100,
+      "duration_s": 0.243,
+      "rps": 411.44,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 40.78,
+      "p50_ms": 30.01,
+      "p95_ms": 109.09,
+      "p99_ms": 121.29,
+      "max_ms": 122.67,
+      "status_counts": {
+        "200": 100
+      }
+    },
+    {
+      "stage": "API-Metricas-Normal-20u",
+      "url": "http://localhost:4451/metricas",
+      "concurrency": 20,
+      "total_requests": 100,
+      "duration_s": 0.243,
+      "rps": 411.28,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 44.53,
+      "p50_ms": 44.97,
+      "p95_ms": 49.92,
+      "p99_ms": 53.73,
+      "max_ms": 55.09,
+      "status_counts": {
+        "200": 100
+      }
+    },
+    {
+      "stage": "API-Clientes-100u",
+      "url": "http://localhost:4451/clientes",
+      "concurrency": 100,
+      "total_requests": 300,
+      "duration_s": 0.519,
+      "rps": 578.46,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 115.53,
+      "p50_ms": 103.27,
+      "p95_ms": 219.79,
+      "p99_ms": 228.77,
+      "max_ms": 231.13,
+      "status_counts": {
+        "200": 300
+      }
+    },
+    {
+      "stage": "API-Clientes-200u-NFR-PERF-3",
+      "url": "http://localhost:4451/clientes",
+      "concurrency": 200,
+      "total_requests": 400,
+      "duration_s": 0.65,
+      "rps": 615.63,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 183.79,
+      "p50_ms": 185.96,
+      "p95_ms": 287.4,
+      "p99_ms": 294.2,
+      "max_ms": 295.78,
+      "status_counts": {
+        "200": 400
+      }
+    },
+    {
+      "stage": "API-Contratos-200u-NFR-PERF-3",
+      "url": "http://localhost:4451/contratos",
+      "concurrency": 200,
+      "total_requests": 400,
+      "duration_s": 0.632,
+      "rps": 633.3,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 163.36,
+      "p50_ms": 173.25,
+      "p95_ms": 239.33,
+      "p99_ms": 245.41,
+      "max_ms": 250.07,
+      "status_counts": {
+        "200": 400
+      }
+    },
+    {
+      "stage": "Frontend-200u-NFR-PERF-3",
+      "url": "http://localhost:3351/",
+      "concurrency": 200,
+      "total_requests": 400,
+      "duration_s": 0.416,
+      "rps": 961.6,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "avg_ms": 45.04,
+      "p50_ms": 41.15,
+      "p95_ms": 88.15,
+      "p99_ms": 102.44,
+      "max_ms": 116.75,
+      "status_counts": {
+        "200": 400
+      }
+    }
+  ]
+}

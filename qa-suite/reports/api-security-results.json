@@ -1,0 +1,293 @@
+{
+  "total": 26,
+  "passed": 7,
+  "failed": 19,
+  "results": [
+    {
+      "id": "CP-API-01",
+      "requirement": "RF-1.1",
+      "category": "Funcional",
+      "title": "Login valido con usuario administrador retorna JWT",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "HTTP 200 con token JWT",
+      "actual": "HTTP 200, token=presente (56.3 ms)",
+      "duration_ms": 56.33
+    },
+    {
+      "id": "CP-API-02",
+      "requirement": "RF-1.1",
+      "category": "Funcional",
+      "title": "Login valido con usuario editor retorna JWT",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "HTTP 200 con token JWT",
+      "actual": "HTTP 200, token=presente (17.7 ms)",
+      "duration_ms": 17.68
+    },
+    {
+      "id": "CP-API-03",
+      "requirement": "RF-1.1",
+      "category": "Funcional",
+      "title": "Login con contraseña incorrecta rechaza acceso",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "HTTP 401 Credenciales inválidas",
+      "actual": "HTTP 401 ({\"error\":\"Credenciales inválidas\"})",
+      "duration_ms": 5.07
+    },
+    {
+      "id": "CP-API-04",
+      "requirement": "RF-1.2",
+      "category": "Funcional / Seguridad",
+      "title": "Endpoint de cierre de sesión y revocación de JWT en servidor",
+      "status": "FAIL",
+      "severity": "Alta",
+      "expected": "HTTP 200/204 en logout y revocación efectiva del JWT",
+      "actual": "HTTP 404 (no existe endpoint de logout ni lista de revocación)",
+      "duration_ms": 4.99
+    },
+    {
+      "id": "CP-SEC-01",
+      "requirement": "RF-1.3",
+      "category": "Seguridad",
+      "title": "Bloqueo temporal tras 5 intentos fallidos de login (anti fuerza bruta)",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 429/423 tras el 5to intento fallido",
+      "actual": "6 intentos consecutivos retornaron [401, 401, 401, 401, 401, 401] (sin bloqueo ni rate-limit)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-02",
+      "requirement": "Restricción 2.4 / NFR-SEG-2",
+      "category": "Seguridad",
+      "title": "Política de contraseñas robusta (>=12 chars, mayús/minús/número/símbolo)",
+      "status": "FAIL",
+      "severity": "Alta",
+      "expected": "HTTP 400 rechazando contraseña débil '123456'",
+      "actual": "HTTP 201 (aceptó contraseña débil '123456' de 6 caracteres)",
+      "duration_ms": 10.71
+    },
+    {
+      "id": "CP-API-05",
+      "requirement": "RB-1 / RF-2.2",
+      "category": "Regla de Negocio",
+      "title": "Impedir correo corporativo duplicado al crear empresa (y evitar usuario huérfano sin transacción)",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "HTTP 400/409 por correo de empresa duplicado",
+      "actual": "HTTP 500 ({\"error\":\"Error al crear empresa con usuario\",\"glosa\":\"duplicate key value violates unique constraint \\\"empresas_correo_key\\\"\"})",
+      "duration_ms": 8.03
+    },
+    {
+      "id": "CP-API-06",
+      "requirement": "RF-4.3",
+      "category": "Calidad / Validación",
+      "title": "Validación de formato y dígito verificador de RUT chileno en backend",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "HTTP 400 rechazando RUT inválido 'NO-ES-RUT-999'",
+      "actual": "HTTP 201 (creó cliente ID=5 con RUT inválido)",
+      "duration_ms": 20.34
+    },
+    {
+      "id": "CP-SEC-03",
+      "requirement": "RF-3.2 / RB-4 / NFR-SEG-4",
+      "category": "Seguridad / RBAC",
+      "title": "Usuario con rol 'editor' bloqueado de crear clientes en backend",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 403 Forbidden para rol editor",
+      "actual": "HTTP 201 (rol editor pudo crear cliente ID=6)",
+      "duration_ms": 8.42
+    },
+    {
+      "id": "CP-SEC-04",
+      "requirement": "RF-3.2 / RB-4 / NFR-SEG-4",
+      "category": "Seguridad / RBAC",
+      "title": "Usuario con rol 'editor' bloqueado de crear contratos en backend",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 403 Forbidden para rol editor",
+      "actual": "HTTP 201 (rol editor pudo crear contrato ID=5)",
+      "duration_ms": 12.38
+    },
+    {
+      "id": "CP-SEC-05",
+      "requirement": "NFR-SEG-4 / RB-2",
+      "category": "Seguridad / AuthN",
+      "title": "POST /contratos sin token JWT debe ser rechazado",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 401 No autorizado",
+      "actual": "HTTP 500 (usuario anónimo creó contrato ID=None)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-06",
+      "requirement": "NFR-SEG-4 / RB-2",
+      "category": "Seguridad / IDOR",
+      "title": "GET /contratos/:id sin autenticación debe ser rechazado",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 401 No autorizado",
+      "actual": "HTTP 200 (expuso contrato ID=1 sin token)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-07",
+      "requirement": "NFR-SEG-4 / RB-2",
+      "category": "Seguridad / IDOR Cross-Tenant",
+      "title": "Empresa B no debe poder leer contrato de Empresa A (IDOR)",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 403 o 404",
+      "actual": "HTTP 200 (Empresa B accedió al contrato ID=1 de Empresa A)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-08",
+      "requirement": "NFR-SEG-4",
+      "category": "Seguridad / AuthN",
+      "title": "GET /empresas sin token JWT debe estar protegido",
+      "status": "FAIL",
+      "severity": "Alta",
+      "expected": "HTTP 401 No autorizado",
+      "actual": "HTTP 200 (listó todas las empresas sin autenticación)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-09",
+      "requirement": "NFR-SEG-4",
+      "category": "Seguridad / AuthN",
+      "title": "POST /roles sin autenticación debe estar protegido",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 401 No autorizado",
+      "actual": "HTTP 500; rol creado en BD=True (ID=4; falló al insertar auditoría NULL pero persistió el rol)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-10",
+      "requirement": "RF-5.2 / NFR-SEG-5",
+      "category": "Seguridad / Carga de Archivos",
+      "title": "Rechazar subida de archivos ejecutables/HTML no permitidos en contratos",
+      "status": "FAIL",
+      "severity": "Alta",
+      "expected": "HTTP 400 rechazando archivo text/html",
+      "actual": "HTTP 201 (aceptó archivo evil.html en contrato ID=7)",
+      "duration_ms": 13.11
+    },
+    {
+      "id": "CP-API-07",
+      "requirement": "RF-5.1 / RF-5.2 / RF-5.3",
+      "category": "Funcional",
+      "title": "Crear contrato con PDF válido en tiempo <= 10s",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "HTTP 201 y tiempo <= 10000 ms",
+      "actual": "HTTP 201, ID=8, tiempo=10.4 ms",
+      "duration_ms": 10.42
+    },
+    {
+      "id": "CP-SEC-11",
+      "requirement": "NFR-SEG-4 / RF-6.1",
+      "category": "Seguridad / IDOR Documentos",
+      "title": "Descarga de PDF de contrato sin token JWT debe ser rechazada",
+      "status": "FAIL",
+      "severity": "Critica",
+      "expected": "HTTP 401 No autorizado",
+      "actual": "HTTP 200 (descargó 45 bytes sin token)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-API-08",
+      "requirement": "Funcionalidad Nueva (Compartir Contrato)",
+      "category": "Funcional",
+      "title": "Generar y verificar enlace público de contrato con contraseña",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "HTTP 200 y verified=true",
+      "actual": "share=200, verify=200",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-12",
+      "requirement": "NFR-SEG-1 / NFR-SEG-6 / NFR-SEG-8",
+      "category": "Seguridad / Privacidad",
+      "title": "No transmitir contraseña de acceso en query parameter de URL GET",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "Autenticación mediante token de sesión o header (nunca ?password= en URL)",
+      "actual": "HTTP 200 aceptando contraseña en query string ?password=",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-SEC-13",
+      "requirement": "RF-6.1 / NFR-SEG-6",
+      "category": "Seguridad / Integridad Logs",
+      "title": "POST /auditoria no debe permitir inyectar logs falsos (ni sin token ni por usuario editor)",
+      "status": "FAIL",
+      "severity": "Alta",
+      "expected": "HTTP 401 sin token y HTTP 403 para inyección manual de logs",
+      "actual": "Sin token=500; con token editor=201 (permitió inyectar log falso)",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-API-09",
+      "requirement": "RF-6.1",
+      "category": "Funcional / Trazabilidad",
+      "title": "Auditoría registra descarga de documentos de contratos",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "Registro de descarga/visualización de documento en tabla auditoria",
+      "actual": "Total logs=18, registro de descarga encontrado=False",
+      "duration_ms": 30.84
+    },
+    {
+      "id": "CP-SEC-14",
+      "requirement": "NFR-SEG-5",
+      "category": "Seguridad / SQL Injection",
+      "title": "Búsqueda de clientes parametrizada resistente a SQL Injection",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "HTTP 200 con 0 resultados (consulta parametrizada $1)",
+      "actual": "HTTP 200, filas=0",
+      "duration_ms": 7.18
+    },
+    {
+      "id": "CP-SEC-15",
+      "requirement": "NFR-SEG-1 / NFR-SEG-5",
+      "category": "Seguridad / Hardening HTTP",
+      "title": "Presencia de cabeceras de seguridad HTTP (Helmet / HSTS / CSP / X-Frame-Options)",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "Todas las cabeceras de seguridad presentes",
+      "actual": "Cabeceras faltantes: ['X-Content-Type-Options', 'X-Frame-Options', 'Content-Security-Policy', 'Strict-Transport-Security']; X-Powered-By=Express",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-PERF-01",
+      "requirement": "NFR-PERF-1",
+      "category": "Rendimiento",
+      "title": "Operaciones de lectura CRUD y métricas responden en < 300 ms bajo carga normal",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "< 300 ms",
+      "actual": "GET /clientes=6.7ms, GET /contratos=7.8ms, GET /metricas=9.6ms",
+      "duration_ms": 9.64
+    },
+    {
+      "id": "CP-API-10",
+      "requirement": "RF-4.2 (Criterio de aceptación)",
+      "category": "Funcional / Calidad de Datos",
+      "title": "Eliminación de cliente (verificación de eliminación lógica vs física)",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "Eliminación lógica (soft-delete con flag activo/deleted_at)",
+      "actual": "DELETE retornó 200, GET posterior=404 (borrado físico en BD)",
+      "duration_ms": 0.0
+    }
+  ]
+}

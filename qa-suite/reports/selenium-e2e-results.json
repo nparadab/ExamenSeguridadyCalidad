@@ -1,0 +1,103 @@
+{
+  "total": 8,
+  "passed": 5,
+  "failed": 3,
+  "results": [
+    {
+      "id": "CP-UI-01",
+      "requirement": "RF-1.1 / NFR-PERF-2",
+      "category": "Funcional / Rendimiento UI",
+      "title": "Inicio de sesión administrador y carga del Dashboard en < 2000 ms",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "Redirección a /home y carga < 2000 ms",
+      "actual": "URL=http://localhost:3351/home, tiempo=1275.8 ms",
+      "screenshot": "qa-suite/screenshots/01_login_admin_home.png",
+      "duration_ms": 1275.77
+    },
+    {
+      "id": "CP-UI-02",
+      "requirement": "RF-4.1 / NFR-USAB-4",
+      "category": "Usabilidad / Validación",
+      "title": "Listado de clientes y validación directa de campos obligatorios al crear cliente",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "Mensajes de error inline visibles en campos obligatorios",
+      "actual": "Mensajes de validación detectados=17",
+      "screenshot": "qa-suite/screenshots/03_clientes_validacion_campos.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-03",
+      "requirement": "RF-5.4",
+      "category": "Funcional UI",
+      "title": "Visualización de contratos con cálculo automático de estado",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "Chips de estado Vigente / Vence / Vencido visibles",
+      "actual": "Estado calculado visible=True",
+      "screenshot": "qa-suite/screenshots/04_contratos_lista.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-04",
+      "requirement": "RF-6.1",
+      "category": "Funcional UI",
+      "title": "Visualización de registros de auditoría en la interfaz",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "Tabla de auditoría con eventos LOGIN y acciones",
+      "actual": "Eventos de auditoría renderizados correctamente",
+      "screenshot": "qa-suite/screenshots/05_auditoria_lista.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-05",
+      "requirement": "NFR-COMPAT-2",
+      "category": "Compatibilidad / Responsividad",
+      "title": "Diseño responsivo sin desbordamiento ni compresión extrema en Móvil (375px) y Tablet (768px)",
+      "status": "FAIL",
+      "severity": "Alta",
+      "expected": "Drawer colapsable en móvil, sin recorte en <main> y formulario >= 300px en 375px",
+      "actual": "Móvil /home: Drawer fijo=240px deja main=135px (scrollWidth=186px, recortado=True); Login móvil panel=187.5px/375px (w-6/12 fija)",
+      "screenshot": "qa-suite/screenshots/07_responsive_mobile_home.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-06",
+      "requirement": "NFR-USAB-1 / 3.1.1",
+      "category": "Usabilidad / Accesibilidad (Adultos Mayores)",
+      "title": "Tipografía legible (>=12px) y controles táctiles de tamaño adecuado",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "0 textos < 12px y controles táctiles adecuados (>= 36-44px)",
+      "actual": "bodyFontSize=14px, textos<12px=4, botones pequeños(<36px)=4/11",
+      "screenshot": "qa-suite/screenshots/06_responsive_tablet_home.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-07",
+      "requirement": "RF-3.2 / RB-4",
+      "category": "Seguridad / RBAC UI",
+      "title": "Rol 'editor' solo debe visualizar datos en UI (sin pestañas/botones de crear o editar)",
+      "status": "FAIL",
+      "severity": "Alta",
+      "expected": "Sin pestaña Crear Cliente/Contrato ni botón Editar para rol editor",
+      "actual": "Editor ve Crear Cliente=True, Editar Cliente=True, Crear Contrato=True",
+      "screenshot": "qa-suite/screenshots/09_editor_clientes_ui.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-08",
+      "requirement": "Funcionalidad Nueva (Compartir Contrato)",
+      "category": "Funcional E2E",
+      "title": "Acceso E2E a contrato compartido con verificación de contraseña en navegador",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "Desbloqueo y visualización de detalle y documentos del contrato",
+      "actual": "Acceso autorizado y renderizado correcto de la vista compartida",
+      "screenshot": "qa-suite/screenshots/11_contrato_compartido_verificado.png",
+      "duration_ms": 0.0
+    }
+  ]
+}
