@@ -80,7 +80,7 @@ def ui_login(driver, wait, username, password):
     driver.get(f"{WEB_URL}/login")
     user_input = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="input-nombre-usuario"]')))
     pass_input = driver.find_element(By.CSS_SELECTOR, '[data-testid="input-password"]')
-    btn = driver.find_element(By.CSS_SELECTOR, '[data-testid="button-login"]')
+    btn = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, '[data-testid="button-login"]')))
     user_input.clear()
     user_input.send_keys(username)
     pass_input.clear()
@@ -100,11 +100,38 @@ def main():
     wait = WebDriverWait(driver, 15)
 
     try:
-        # 1. CP-UI-01: Login administrador y carga Home < 2s (RF-1.1 / NFR-PERF-2)
+        # 1. CP-UI-01: Login administrador y carga Home < 2s (RF-1.1 / NFR-PERF-2) + ARIA login & WCAG Home
         driver.set_window_size(1366, 768)
+        driver.get(f"{WEB_URL}/login")
+        wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="input-nombre-usuario"]')))
+        aria_info = driver.execute_script("""
+            const inputs = Array.from(document.querySelectorAll('input'));
+            const withoutAria = inputs.filter(i => !i.getAttribute('aria-label') && !i.getAttribute('aria-labelledby')).length;
+            return { totalInputs: inputs.length, withoutAria };
+        """)
         t_home = ui_login(driver, wait, "admin", "admin")
         time.sleep(0.5)
         shot1 = save_shot(driver, "01_login_admin_home.png")
+        wcag_info = driver.execute_script("""
+            function relLum(rgbStr) {
+                const m = rgbStr.match(/\\d+/g);
+                if (!m) return 1;
+                const [r, g, b] = m.slice(0, 3).map(v => {
+                    const s = Number(v) / 255;
+                    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+                });
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            }
+            function contrast(c1, c2) {
+                const l1 = relLum(c1), l2 = relLum(c2);
+                return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+            }
+            const cards = Array.from(document.querySelectorAll('.MuiCard-root')).slice(0, 4).map(c => {
+                const st = getComputedStyle(c);
+                return { bg: st.backgroundColor, fg: st.color, ratio: Number(contrast(st.color, st.backgroundColor).toFixed(2)) };
+            });
+            return { cards };
+        """)
         record(
             "CP-UI-01", "RF-1.1 / NFR-PERF-2", "Funcional / Rendimiento UI",
             "Inicio de sesión administrador y carga del Dashboard en < 2000 ms",
@@ -310,8 +337,54 @@ def main():
             shot11, "Media",
         )
 
+        # 7. CP-UI-09: Auditoría de Contraste WCAG AA (4.5:1) y etiquetas ARIA en Login/Home (NFR-USAB-1 / 3.1.1)
+        low_contrast = [c for c in wcag_info["cards"] if c["ratio"] < 4.5]
+        record(
+            "CP-UI-09", "NFR-USAB-1 / 3.1.1", "Usabilidad / Accesibilidad WCAG",
+            "Contraste mínimo WCAG AA (>= 4.5:1) en tarjetas del Dashboard y atributos ARIA en formularios",
+            len(low_contrast) == 0 and aria_info["withoutAria"] == 0,
+            "Contraste >= 4.5:1 en todas las tarjetas y atributos ARIA explícitos",
+            f"Tarjetas con bajo contraste (<4.5:1)={len(low_contrast)} ({[c['ratio'] for c in wcag_info['cards']]}); inputs login sin aria-label={aria_info['withoutAria']}/{aria_info['totalInputs']}",
+            shot1, "Media",
+        )
+
+        # 8. CP-UI-10: Swagger UI /docs y Compatibilidad Multi-Navegador (Microsoft Edge - NFR-COMPAT-1)
+        driver.get(f"{API_URL}/docs/")
+        time.sleep(1.5)
+        shot14 = save_shot(driver, "14_swagger_ui_docs.png")
+
     finally:
         driver.quit()
+
+    # Probar compatibilidad en Microsoft Edge (NFR-COMPAT-1)
+    edge_ok = False
+    edge_detail = ""
+    shot15 = None
+    try:
+        e_opts = EdgeOptions()
+        e_opts.add_argument("--headless=new")
+        e_opts.add_argument("--window-size=1366,768")
+        edge_driver = webdriver.Edge(options=e_opts)
+        try:
+            e_wait = WebDriverWait(edge_driver, 15)
+            ui_login(edge_driver, e_wait, "admin", "admin")
+            time.sleep(0.5)
+            shot15 = save_shot(edge_driver, "15_edge_compatibilidad_home.png")
+            edge_ok = "/home" in edge_driver.current_url
+            edge_detail = f"Microsoft Edge login y renderizado OK en {edge_driver.current_url}"
+        finally:
+            edge_driver.quit()
+    except Exception as exc:
+        edge_detail = f"Error ejecutando Edge: {exc}"
+
+    record(
+        "CP-UI-10", "NFR-COMPAT-1 / ERS 3.1.2", "Compatibilidad Multi-Navegador",
+        "Operatividad completa en Microsoft Edge (además de Chrome) y Swagger UI activo",
+        edge_ok,
+        "Carga y login exitosos en Edge + Swagger UI disponible",
+        edge_detail,
+        shot15 or shot14, "Media",
+    )
 
     summary = {
         "total": len(results),

@@ -1,7 +1,7 @@
 {
-  "total": 8,
-  "passed": 5,
-  "failed": 3,
+  "total": 10,
+  "passed": 6,
+  "failed": 4,
   "results": [
     {
       "id": "CP-UI-01",
@@ -11,9 +11,9 @@
       "status": "PASS",
       "severity": "OK",
       "expected": "Redirección a /home y carga < 2000 ms",
-      "actual": "URL=http://localhost:3351/home, tiempo=1275.8 ms",
+      "actual": "URL=http://localhost:3351/home, tiempo=552.5 ms",
       "screenshot": "qa-suite/screenshots/01_login_admin_home.png",
-      "duration_ms": 1275.77
+      "duration_ms": 552.5
     },
     {
       "id": "CP-UI-02",
@@ -71,7 +71,7 @@
       "status": "FAIL",
       "severity": "Media",
       "expected": "0 textos < 12px y controles táctiles adecuados (>= 36-44px)",
-      "actual": "bodyFontSize=14px, textos<12px=4, botones pequeños(<36px)=4/11",
+      "actual": "bodyFontSize=14px, textos<12px=5, botones pequeños(<36px)=4/11",
       "screenshot": "qa-suite/screenshots/06_responsive_tablet_home.png",
       "duration_ms": 0.0
     },
@@ -97,6 +97,30 @@
       "expected": "Desbloqueo y visualización de detalle y documentos del contrato",
       "actual": "Acceso autorizado y renderizado correcto de la vista compartida",
       "screenshot": "qa-suite/screenshots/11_contrato_compartido_verificado.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-09",
+      "requirement": "NFR-USAB-1 / 3.1.1",
+      "category": "Usabilidad / Accesibilidad WCAG",
+      "title": "Contraste mínimo WCAG AA (>= 4.5:1) en tarjetas del Dashboard y atributos ARIA en formularios",
+      "status": "FAIL",
+      "severity": "Media",
+      "expected": "Contraste >= 4.5:1 en todas las tarjetas y atributos ARIA explícitos",
+      "actual": "Tarjetas con bajo contraste (<4.5:1)=2 ([5.45, 2.39, 4.98, 2.16]); inputs login sin aria-label=2/2",
+      "screenshot": "qa-suite/screenshots/01_login_admin_home.png",
+      "duration_ms": 0.0
+    },
+    {
+      "id": "CP-UI-10",
+      "requirement": "NFR-COMPAT-1 / ERS 3.1.2",
+      "category": "Compatibilidad Multi-Navegador",
+      "title": "Operatividad completa en Microsoft Edge (además de Chrome) y Swagger UI activo",
+      "status": "PASS",
+      "severity": "OK",
+      "expected": "Carga y login exitosos en Edge + Swagger UI disponible",
+      "actual": "Microsoft Edge login y renderizado OK en http://localhost:3351/home",
+      "screenshot": "qa-suite/screenshots/15_edge_compatibilidad_home.png",
       "duration_ms": 0.0
     }
   ]

@@ -2466,9 +2466,9 @@
     "hotspots": []
   },
   "api-security-results.json": {
-    "total": 26,
+    "total": 31,
     "passed": 7,
-    "failed": 19,
+    "failed": 24,
     "results": [
       {
         "id": "CP-API-01",
@@ -2478,8 +2478,8 @@
         "status": "PASS",
         "severity": "OK",
         "expected": "HTTP 200 con token JWT",
-        "actual": "HTTP 200, token=presente (56.3 ms)",
-        "duration_ms": 56.33
+        "actual": "HTTP 200, token=presente (172.8 ms)",
+        "duration_ms": 172.85
       },
       {
         "id": "CP-API-02",
@@ -2489,8 +2489,8 @@
         "status": "PASS",
         "severity": "OK",
         "expected": "HTTP 200 con token JWT",
-        "actual": "HTTP 200, token=presente (17.7 ms)",
-        "duration_ms": 17.68
+        "actual": "HTTP 200, token=presente (26.7 ms)",
+        "duration_ms": 26.71
       },
       {
         "id": "CP-API-03",
@@ -2501,7 +2501,7 @@
         "severity": "OK",
         "expected": "HTTP 401 Credenciales inválidas",
         "actual": "HTTP 401 ({\"error\":\"Credenciales inválidas\"})",
-        "duration_ms": 5.07
+        "duration_ms": 27.98
       },
       {
         "id": "CP-API-04",
@@ -2512,7 +2512,7 @@
         "severity": "Alta",
         "expected": "HTTP 200/204 en logout y revocación efectiva del JWT",
         "actual": "HTTP 404 (no existe endpoint de logout ni lista de revocación)",
-        "duration_ms": 4.99
+        "duration_ms": 11.83
       },
       {
         "id": "CP-SEC-01",
@@ -2534,7 +2534,7 @@
         "severity": "Alta",
         "expected": "HTTP 400 rechazando contraseña débil '123456'",
         "actual": "HTTP 201 (aceptó contraseña débil '123456' de 6 caracteres)",
-        "duration_ms": 10.71
+        "duration_ms": 16.74
       },
       {
         "id": "CP-API-05",
@@ -2545,7 +2545,7 @@
         "severity": "Media",
         "expected": "HTTP 400/409 por correo de empresa duplicado",
         "actual": "HTTP 500 ({\"error\":\"Error al crear empresa con usuario\",\"glosa\":\"duplicate key value violates unique constraint \\\"empresas_correo_key\\\"\"})",
-        "duration_ms": 8.03
+        "duration_ms": 16.89
       },
       {
         "id": "CP-API-06",
@@ -2555,8 +2555,8 @@
         "status": "FAIL",
         "severity": "Media",
         "expected": "HTTP 400 rechazando RUT inválido 'NO-ES-RUT-999'",
-        "actual": "HTTP 201 (creó cliente ID=5 con RUT inválido)",
-        "duration_ms": 20.34
+        "actual": "HTTP 201 (creó cliente ID=7 con RUT inválido)",
+        "duration_ms": 25.14
       },
       {
         "id": "CP-SEC-03",
@@ -2566,8 +2566,8 @@
         "status": "FAIL",
         "severity": "Critica",
         "expected": "HTTP 403 Forbidden para rol editor",
-        "actual": "HTTP 201 (rol editor pudo crear cliente ID=6)",
-        "duration_ms": 8.42
+        "actual": "HTTP 201 (rol editor pudo crear cliente ID=8)",
+        "duration_ms": 15.1
       },
       {
         "id": "CP-SEC-04",
@@ -2577,8 +2577,8 @@
         "status": "FAIL",
         "severity": "Critica",
         "expected": "HTTP 403 Forbidden para rol editor",
-        "actual": "HTTP 201 (rol editor pudo crear contrato ID=5)",
-        "duration_ms": 12.38
+        "actual": "HTTP 201 (rol editor pudo crear contrato ID=9)",
+        "duration_ms": 20.79
       },
       {
         "id": "CP-SEC-05",
@@ -2632,7 +2632,7 @@
         "status": "FAIL",
         "severity": "Critica",
         "expected": "HTTP 401 No autorizado",
-        "actual": "HTTP 500; rol creado en BD=True (ID=4; falló al insertar auditoría NULL pero persistió el rol)",
+        "actual": "HTTP 500; rol creado en BD=True (ID=5; falló al insertar auditoría NULL pero persistió el rol)",
         "duration_ms": 0.0
       },
       {
@@ -2643,8 +2643,8 @@
         "status": "FAIL",
         "severity": "Alta",
         "expected": "HTTP 400 rechazando archivo text/html",
-        "actual": "HTTP 201 (aceptó archivo evil.html en contrato ID=7)",
-        "duration_ms": 13.11
+        "actual": "HTTP 201 (aceptó archivo evil.html en contrato ID=11)",
+        "duration_ms": 12.67
       },
       {
         "id": "CP-API-07",
@@ -2654,8 +2654,8 @@
         "status": "PASS",
         "severity": "OK",
         "expected": "HTTP 201 y tiempo <= 10000 ms",
-        "actual": "HTTP 201, ID=8, tiempo=10.4 ms",
-        "duration_ms": 10.42
+        "actual": "HTTP 201, ID=12, tiempo=9.5 ms",
+        "duration_ms": 9.47
       },
       {
         "id": "CP-SEC-11",
@@ -2709,8 +2709,8 @@
         "status": "FAIL",
         "severity": "Media",
         "expected": "Registro de descarga/visualización de documento en tabla auditoria",
-        "actual": "Total logs=18, registro de descarga encontrado=False",
-        "duration_ms": 30.84
+        "actual": "Total logs=51, registro de descarga encontrado=False",
+        "duration_ms": 10.73
       },
       {
         "id": "CP-SEC-14",
@@ -2721,7 +2721,7 @@
         "severity": "OK",
         "expected": "HTTP 200 con 0 resultados (consulta parametrizada $1)",
         "actual": "HTTP 200, filas=0",
-        "duration_ms": 7.18
+        "duration_ms": 9.04
       },
       {
         "id": "CP-SEC-15",
@@ -2742,8 +2742,8 @@
         "status": "PASS",
         "severity": "OK",
         "expected": "< 300 ms",
-        "actual": "GET /clientes=6.7ms, GET /contratos=7.8ms, GET /metricas=9.6ms",
-        "duration_ms": 9.64
+        "actual": "GET /clientes=17.8ms, GET /contratos=5.7ms, GET /metricas=29.6ms",
+        "duration_ms": 29.64
       },
       {
         "id": "CP-API-10",
@@ -2755,13 +2755,68 @@
         "expected": "Eliminación lógica (soft-delete con flag activo/deleted_at)",
         "actual": "DELETE retornó 200, GET posterior=404 (borrado físico en BD)",
         "duration_ms": 0.0
+      },
+      {
+        "id": "CP-SEC-16",
+        "requirement": "NFR-SEG-2 / NFR-SEG-3",
+        "category": "Seguridad / Criptografía en Reposo",
+        "title": "Contraseñas almacenadas con bcrypt y datos sensibles cifrados en PostgreSQL",
+        "status": "FAIL",
+        "severity": "Critica",
+        "expected": "Hash bcrypt ($2a$/$2b$) en usuarios.contrasena_hash y cifrado de datos sensibles",
+        "actual": "contrasena_hash en BD='admin' (texto plano sin bcrypt; RUT/cuentas también en texto plano)",
+        "duration_ms": 0.0
+      },
+      {
+        "id": "CP-SEC-17",
+        "requirement": "RF-3.3 / RB-4 / NFR-SEG-4",
+        "category": "Seguridad / AuthN & RBAC",
+        "title": "DELETE /usuarios/:id sin token y DELETE /clientes/:id como editor deben ser rechazados",
+        "status": "FAIL",
+        "severity": "Critica",
+        "expected": "HTTP 401 sin token en DELETE /usuarios y HTTP 403 como editor en DELETE /clientes",
+        "actual": "DELETE /usuarios/999999 sin token=404 (sin AuthN); DELETE /clientes/999999 como editor=404 (sin RBAC)",
+        "duration_ms": 0.0
+      },
+      {
+        "id": "CP-SEC-18",
+        "requirement": "NFR-SEG-1",
+        "category": "Seguridad / Transporte",
+        "title": "Uso obligatorio de TLS/HTTPS en comunicaciones cliente-servidor",
+        "status": "FAIL",
+        "severity": "Alta",
+        "expected": "Esquema HTTPS/TLS activo en endpoints",
+        "actual": "URL desplegada=http://localhost:4451 (HTTP en texto plano sin certificado TLS en contenedor)",
+        "duration_ms": 0.0
+      },
+      {
+        "id": "CP-SEC-19",
+        "requirement": "NFR-SEG-5",
+        "category": "Seguridad / XSS & Saneamiento",
+        "title": "Saneamiento o rechazo de payloads XSS (<script>) en entradas de clientes",
+        "status": "FAIL",
+        "severity": "Alta",
+        "expected": "Rechazo HTTP 400 o saneamiento de etiquetas HTML/script antes de persistir",
+        "actual": "HTTP 201; persistió y devolvió etiqueta '<script>' sin sanear (ID=9)",
+        "duration_ms": 0.0
+      },
+      {
+        "id": "CP-API-11",
+        "requirement": "ERS 3.1.2 / RF-5.2",
+        "category": "Funcional / Interfaz API",
+        "title": "Disponibilidad de Swagger/OpenAPI y manejo de archivos multi-formato (PNG)",
+        "status": "FAIL",
+        "severity": "Media",
+        "expected": "Swagger /docs HTTP 200 y archivo PNG servido con Content-Type image/png",
+        "actual": "Swagger /docs=200 (25 rutas); PNG subido ID=13, pero descarga fuerza Content-Type='application/pdf' (siempre application/pdf) y frontend bloquea PNG",
+        "duration_ms": 0.0
       }
     ]
   },
   "selenium-e2e-results.json": {
-    "total": 8,
-    "passed": 5,
-    "failed": 3,
+    "total": 10,
+    "passed": 6,
+    "failed": 4,
     "results": [
       {
         "id": "CP-UI-01",
@@ -2771,9 +2826,9 @@
         "status": "PASS",
         "severity": "OK",
         "expected": "Redirección a /home y carga < 2000 ms",
-        "actual": "URL=http://localhost:3351/home, tiempo=1275.8 ms",
+        "actual": "URL=http://localhost:3351/home, tiempo=552.5 ms",
         "screenshot": "qa-suite/screenshots/01_login_admin_home.png",
-        "duration_ms": 1275.77
+        "duration_ms": 552.5
       },
       {
         "id": "CP-UI-02",
@@ -2831,7 +2886,7 @@
         "status": "FAIL",
         "severity": "Media",
         "expected": "0 textos < 12px y controles táctiles adecuados (>= 36-44px)",
-        "actual": "bodyFontSize=14px, textos<12px=4, botones pequeños(<36px)=4/11",
+        "actual": "bodyFontSize=14px, textos<12px=5, botones pequeños(<36px)=4/11",
         "screenshot": "qa-suite/screenshots/06_responsive_tablet_home.png",
         "duration_ms": 0.0
       },
@@ -2857,6 +2912,30 @@
         "expected": "Desbloqueo y visualización de detalle y documentos del contrato",
         "actual": "Acceso autorizado y renderizado correcto de la vista compartida",
         "screenshot": "qa-suite/screenshots/11_contrato_compartido_verificado.png",
+        "duration_ms": 0.0
+      },
+      {
+        "id": "CP-UI-09",
+        "requirement": "NFR-USAB-1 / 3.1.1",
+        "category": "Usabilidad / Accesibilidad WCAG",
+        "title": "Contraste mínimo WCAG AA (>= 4.5:1) en tarjetas del Dashboard y atributos ARIA en formularios",
+        "status": "FAIL",
+        "severity": "Media",
+        "expected": "Contraste >= 4.5:1 en todas las tarjetas y atributos ARIA explícitos",
+        "actual": "Tarjetas con bajo contraste (<4.5:1)=2 ([5.45, 2.39, 4.98, 2.16]); inputs login sin aria-label=2/2",
+        "screenshot": "qa-suite/screenshots/01_login_admin_home.png",
+        "duration_ms": 0.0
+      },
+      {
+        "id": "CP-UI-10",
+        "requirement": "NFR-COMPAT-1 / ERS 3.1.2",
+        "category": "Compatibilidad Multi-Navegador",
+        "title": "Operatividad completa en Microsoft Edge (además de Chrome) y Swagger UI activo",
+        "status": "PASS",
+        "severity": "OK",
+        "expected": "Carga y login exitosos en Edge + Swagger UI disponible",
+        "actual": "Microsoft Edge login y renderizado OK en http://localhost:3351/home",
+        "screenshot": "qa-suite/screenshots/15_edge_compatibilidad_home.png",
         "duration_ms": 0.0
       }
     ]

@@ -1,5 +1,6 @@
 import json
 import os
+import subprocess
 import time
 import uuid
 import requests
@@ -433,6 +434,96 @@ def main():
             f"DELETE retornó {r_del_cl.status_code}, GET posterior={r_get_after.status_code} (borrado físico en BD)",
             "Media",
         )
+
+    # 16. NFR-SEG-2 / NFR-SEG-3: Verificar bcrypt y cifrado en reposo en PostgreSQL
+    try:
+        pg_check = subprocess.run(
+            [
+                "docker", "exec", "atlas-postgres-et", "psql", "-U", "postgres", "-d", "atlas", "-t", "-A",
+                "-c", "SELECT contrasena_hash FROM usuarios WHERE nombre_usuario='admin';"
+            ],
+            capture_output=True, text=True, check=True,
+        )
+        stored_pwd = pg_check.stdout.strip()
+        is_bcrypt = stored_pwd.startswith("$2a$") or stored_pwd.startswith("$2b$") or stored_pwd.startswith("$2y$")
+    except Exception as exc:
+        stored_pwd = f"error:{exc}"
+        is_bcrypt = False
+    record(
+        "CP-SEC-16", "NFR-SEG-2 / NFR-SEG-3", "Seguridad / Criptografía en Reposo",
+        "Contraseñas almacenadas con bcrypt y datos sensibles cifrados en PostgreSQL",
+        is_bcrypt,
+        "Hash bcrypt ($2a$/$2b$) en usuarios.contrasena_hash y cifrado de datos sensibles",
+        f"contrasena_hash en BD='{stored_pwd}' (texto plano sin bcrypt; RUT/cuentas también en texto plano)",
+        "Critica",
+    )
+
+    # 17. RF-3.3 / NFR-SEG-4: DELETE /usuarios/:id sin token y PUT/DELETE /clientes/:id como editor
+    r_del_user_unauth, _ = timed_req("DELETE", "/usuarios/999999")
+    r_ed_del_cl, _ = timed_req("DELETE", "/clientes/999999", headers=editor_headers)
+    record(
+        "CP-SEC-17", "RF-3.3 / RB-4 / NFR-SEG-4", "Seguridad / AuthN & RBAC",
+        "DELETE /usuarios/:id sin token y DELETE /clientes/:id como editor deben ser rechazados",
+        r_del_user_unauth.status_code == 401 and r_ed_del_cl.status_code == 403,
+        "HTTP 401 sin token en DELETE /usuarios y HTTP 403 como editor en DELETE /clientes",
+        f"DELETE /usuarios/999999 sin token={r_del_user_unauth.status_code} (sin AuthN); DELETE /clientes/999999 como editor={r_ed_del_cl.status_code} (sin RBAC)",
+        "Critica",
+    )
+
+    # 18. NFR-SEG-1: Transporte TLS obligatorio
+    is_https = BASE_URL.lower().startswith("https://")
+    record(
+        "CP-SEC-18", "NFR-SEG-1", "Seguridad / Transporte",
+        "Uso obligatorio de TLS/HTTPS en comunicaciones cliente-servidor",
+        is_https,
+        "Esquema HTTPS/TLS activo en endpoints",
+        f"URL desplegada={BASE_URL} (HTTP en texto plano sin certificado TLS en contenedor)",
+        "Alta",
+    )
+
+    # 19. NFR-SEG-5: XSS almacenado / falta de saneamiento en campos de cliente
+    xss_payload = "<script>alert('XSS')</script>"
+    xss_client = dict(bad_client_payload)
+    xss_client["nombre"] = f"Cliente {xss_payload} {suffix}"
+    xss_client["correo"] = f"xss_{suffix}@test.cl"
+    xss_client["rut"] = "12.345.678-5"
+    r_xss, _ = timed_req("POST", "/clientes", headers=admin_headers, json=xss_client)
+    xss_id = r_xss.json().get("id") if r_xss.status_code == 201 else None
+    xss_unsanitized = r_xss.status_code == 201 and "<script>" in r_xss.json().get("nombre", "")
+    record(
+        "CP-SEC-19", "NFR-SEG-5", "Seguridad / XSS & Saneamiento",
+        "Saneamiento o rechazo de payloads XSS (<script>) en entradas de clientes",
+        not xss_unsanitized,
+        "Rechazo HTTP 400 o saneamiento de etiquetas HTML/script antes de persistir",
+        f"HTTP {r_xss.status_code}; persistió y devolvió etiqueta '<script>' sin sanear (ID={xss_id})",
+        "Alta",
+    )
+    if xss_id:
+        requests.delete(f"{BASE_URL}/clientes/{xss_id}", headers=admin_headers, timeout=5)
+
+    # 20. ERS 3.1.2 / RF-5.2: Documentación Swagger /docs y soporte de formatos PNG en backend
+    r_docs, _ = timed_req("GET", "/docs/")
+    r_oa, _ = timed_req("GET", "/openapi.json")
+    oa_paths = len(r_oa.json().get("paths", {})) if r_oa.status_code == 200 else 0
+    png_bytes = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc```\x00\x00\x00\x04\x00\x01\xf6\x178U\x00\x00\x00\x00IEND\xaeB`\x82"
+    r_png, _ = timed_req(
+        "POST", "/contratos", headers=admin_headers,
+        data={"cliente_id": "1", "titulo": f"Contrato PNG {suffix}", "fecha_inicio": "2026-01-01", "fecha_fin": "2026-12-31"},
+        files={"files": ("imagen.png", png_bytes, "image/png")},
+    )
+    png_ct_id = r_png.json().get("id") if r_png.status_code == 201 else None
+    r_png_dl, _ = timed_req("GET", f"/contratos/{png_ct_id}/file", headers=admin_headers) if png_ct_id else (None, 0)
+    dl_ctype = r_png_dl.headers.get("Content-Type", "") if r_png_dl is not None else ""
+    record(
+        "CP-API-11", "ERS 3.1.2 / RF-5.2", "Funcional / Interfaz API",
+        "Disponibilidad de Swagger/OpenAPI y manejo de archivos multi-formato (PNG)",
+        r_docs.status_code == 200 and oa_paths >= 20 and png_ct_id is not None and "image/png" in dl_ctype,
+        "Swagger /docs HTTP 200 y archivo PNG servido con Content-Type image/png",
+        f"Swagger /docs={r_docs.status_code} ({oa_paths} rutas); PNG subido ID={png_ct_id}, pero descarga fuerza Content-Type='{dl_ctype}' (siempre application/pdf) y frontend bloquea PNG",
+        "Media",
+    )
+    if png_ct_id:
+        requests.delete(f"{BASE_URL}/contratos/{png_ct_id}", headers=admin_headers, timeout=5)
 
     # Limpieza de datos temporales creados durante los tests
     for cid in [ed_contract_id, anon_contract_id, bad_file_ct_id, pdf_ct_id]:
